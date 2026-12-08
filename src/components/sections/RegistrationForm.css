@@ -1,0 +1,169 @@
+.event-registration {
+  padding-block: var(--editorial-space);
+  scroll-margin-block-start: .75rem;
+  border-block-start: 1px solid var(--event-hairline);
+  color: var(--color-ivory);
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse 40rem 28rem at 10% 0%, var(--color-navy-ambient), transparent),
+    var(--color-navy);
+}
+
+.registration-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4.5vw, 4rem);
+}
+
+.registration-heading h2 {
+  max-width: 17ch;
+  color: var(--color-ivory);
+  font: 500 clamp(2.15rem, 4.1vw, 4.1rem)/1.04 var(--font-display);
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+
+.registration-lead {
+  margin-block-end: .625rem;
+  color: var(--color-slate-light);
+}
+
+.registration-heading h2 em {
+  display: table;
+  margin-block-start: .45em;
+  font: 600 clamp(.875rem, 1.45vw, 1.125rem)/1.4 var(--font-body);
+}
+
+.registration-poster {
+  width: 100%;
+  height: auto;
+  max-width: 29rem;
+  outline: 1px solid var(--event-hairline);
+  outline-offset: 4px;
+}
+
+.registration-body {
+  min-width: 0;
+  padding: clamp(1rem, 2.8vw, 2.25rem);
+  border-block: 1px solid var(--event-hairline);
+  border-block-start-color: rgb(229 190 120 / 46%);
+  background: linear-gradient(155deg, var(--color-navy-panel), var(--color-navy-surface) 82%);
+}
+
+.registration-intro {
+  max-width: 27ch;
+  margin-block-end: clamp(1rem, 2.5vw, 1.75rem);
+  color: var(--color-ivory);
+  font: 500 clamp(1.25rem, 2.4vw, 2rem)/1.2 var(--font-display);
+  text-wrap: balance;
+}
+
+.registration-fields {
+  display: grid;
+  gap: 1.125rem 1rem;
+}
+
+.registration-field {
+  display: grid;
+  align-content: start;
+  gap: .375rem;
+  min-width: 0;
+}
+
+.registration-field > label {
+  color: var(--color-ivory);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.registration-field :is(input, select) {
+  min-height: 3rem;
+  width: 100%;
+  min-width: 0;
+  padding: .625rem .75rem;
+  border: 1px solid rgb(229 190 120 / 24%);
+  border-radius: 4px;
+  color: var(--color-ivory);
+  background: var(--color-navy);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.registration-field input::placeholder { color: var(--color-slate); }
+
+.registration-field :is(input, select):focus {
+  border-color: var(--color-gold);
+}
+
+.registration-field [aria-invalid="true"] { border-color: #e6a5a9; }
+
+.registration-error {
+  color: #f5b4b7;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+
+.registration-phone {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .8fr) minmax(0, 1.2fr);
+  gap: .5rem;
+}
+
+.registration-country { position: relative; min-width: 0; }
+
+.registration-country select {
+  appearance: none;
+  padding-inline-end: 1.875rem;
+  text-overflow: ellipsis;
+}
+
+.registration-country svg {
+  position: absolute;
+  inset: 50% .625rem auto auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-gold);
+}
+
+.registration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .75rem 1rem;
+  margin-block-start: 1.375rem;
+}
+
+.registration-actions .event-button {
+  min-height: 3.125rem;
+  padding-inline: 1.25rem;
+  background: linear-gradient(110deg, #f4dcb0, var(--color-gold) 82%);
+}
+
+.registration-actions .event-button svg { margin-inline-start: auto; }
+
+.registration-actions [role="status"] {
+  align-self: center;
+  max-width: 38ch;
+  color: var(--color-slate);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .registration-layout {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .registration-body { grid-area: 1 / 2 / span 2; }
+  .registration-poster { grid-column: 1; }
+}
+
+@media (max-width: 639px) {
+  .registration-actions .event-button { width: 100%; }
+}
+
+@media (min-width: 1100px) {
+  .registration-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .registration-field:nth-child(n + 3) { grid-column: 1 / -1; }
+}

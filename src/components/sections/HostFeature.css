@@ -1,0 +1,42 @@
+.event-host-feature {
+  padding-block: clamp(1.75rem, 4.5vw, 4rem);
+  scroll-margin-block-start: .75rem;
+  border-block-end: 1px solid var(--event-hairline);
+  background: linear-gradient(105deg, var(--color-navy-surface), var(--color-navy) 82%);
+}
+
+.event-host-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+
+.event-host-layout img {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+.event-host-credit {
+  color: var(--color-gold);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.event-host-copy h2 {
+  margin-block: .45rem .75rem;
+  color: var(--color-ivory);
+  font: 400 clamp(2.25rem, 5vw, 4.75rem)/1.04 var(--font-editorial);
+}
+
+.event-host-copy .event-secondary {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+@media (min-width: 640px) {
+  .event-host-layout {
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  }
+}
