@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { Section } from '@components/layout'
-import { VIDEOS } from '@constants/assets'
-import { FORM } from '@constants/content'
+import { FORM, HOW_TO_APPLY, URGENCY } from '@constants/content'
+import { PRICE_DISPLAY } from '@constants/display'
 import { PHONE_COUNTRIES } from '@constants/phoneCountries'
+import { SlotAvailability } from './SlotAvailability'
 import './RegistrationForm.css'
 
 const initialValues = Object.fromEntries(FORM.fields.map(({ name }) => [name, '']))
@@ -51,7 +51,6 @@ function RegistrationField({ field, value, error, country, onChange, onCountryCh
       id={id}
       name={name}
       type={type}
-      placeholder={placeholder}
       required={required}
       autoComplete={autoComplete[name]}
       value={value}
@@ -117,27 +116,38 @@ export function RegistrationForm() {
   }
 
   return (
-    <Section
+    <section
       id="registration-form"
-      bg="navy"
-      spacing="none"
-      className="event-registration"
+      className="register section on-dark"
       aria-labelledby="registration-title"
       tabIndex={-1}
     >
-      <div className="event-wrap registration-layout">
-        <header className="registration-heading">
-          <p className="registration-lead">{FORM.heading}</p>
-          <h2 id="registration-title">{eventTitle}<span className="sr-only">{' - '}</span><em className="current-season">{seasonTitle}</em></h2>
+      <div className="event-wrap register-grid">
+        <header className="register-aside">
+          <p className="register-season">{seasonTitle}</p>
+          <p className="register-lead">{FORM.heading}</p>
+          <h2 id="registration-title" className="section-title">
+            {eventTitle.replace(/"/g, '')}
+          </h2>
+          <div className="register-meta">
+            <p className="register-fee">Participation fee <strong>{PRICE_DISPLAY.short}</strong></p>
+            <p className="register-slots"><SlotAvailability text={URGENCY.slotsMessage} /></p>
+          </div>
         </header>
 
-        <div className="registration-body">
-          <h3 className="registration-intro" id="registration-form-heading">Registration form</h3>
+        <div className="register-card">
+          <h3 className="register-card-title" id="registration-form-heading">Registration form</h3>
+          <p className="register-card-note" id="registration-field-note">All fields are required.</p>
+          <p id="registration-status" className="registration-status" role="status">
+            {validated
+              ? 'Your details passed validation. Online registration is currently unavailable.'
+              : 'Online registration is currently unavailable.'}
+          </p>
           <form
             ref={formRef}
             className="registration-form"
             aria-labelledby="registration-form-heading"
-            aria-describedby="registration-status"
+            aria-describedby="registration-field-note registration-status"
             noValidate
             onSubmit={handleSubmit}
           >
@@ -159,27 +169,16 @@ export function RegistrationForm() {
                 {FORM.submitButton}
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
-              <p id="registration-status" role="status">
-                {validated
-                  ? 'Your details passed validation. Online registration is currently unavailable.'
-                  : 'Online registration is currently unavailable.'}
-              </p>
             </div>
           </form>
-
         </div>
 
-        <img
-          className="registration-poster"
-          src={VIDEOS.posterMainPromo}
-          width="1500"
-          height="1000"
-          alt="Original Meri Kitab Meri Kahani Season 11 promotional poster"
-          loading="lazy"
-          decoding="async"
-        />
+        <ol className="register-next" role="list" start={2} aria-label="What happens next">
+          {HOW_TO_APPLY.steps.slice(1).map(({ step, text }) => (
+            <li key={step}><span>{step.replace(':', '')}</span>{text}</li>
+          ))}
+        </ol>
       </div>
-    </Section>
+    </section>
   )
 }
-

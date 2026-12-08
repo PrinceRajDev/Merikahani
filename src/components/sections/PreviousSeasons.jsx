@@ -1,17 +1,12 @@
 import { useRef, useState } from 'react'
-import { useInView } from 'framer-motion'
 import { Play, RotateCw } from 'lucide-react'
-import { Section } from '@components/layout'
 import { VIDEOS } from '@constants/assets'
 import { PREVIOUS_SEASONS } from '@constants/content'
 import './PreviousSeasons.css'
 
-function SeasonVideo({ label, videoKey, previewAt, onStart }) {
-  const frameRef = useRef(null)
+function SeasonVideo({ label, videoKey, onStart }) {
   const videoRef = useRef(null)
   const playRef = useRef(null)
-  const playRequested = useRef(false)
-  const nearViewport = useInView(frameRef, { once: true, margin: '160px' })
   const [started, setStarted] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -22,20 +17,13 @@ function SeasonVideo({ label, videoKey, previewAt, onStart }) {
 
   function play() {
     const video = videoRef.current
-    playRequested.current = true
     if (failed) {
       setFailed(false)
       video.load()
-    } else if (previewAt && video.currentTime === previewAt) {
-      video.currentTime = 0
     }
     video.play().catch((error) => {
       if (error.name !== 'AbortError') showError()
     })
-  }
-
-  function previewFrame(event) {
-    if (previewAt && !playRequested.current) event.currentTarget.currentTime = previewAt
   }
 
   function handlePlay(event) {
@@ -46,7 +34,7 @@ function SeasonVideo({ label, videoKey, previewAt, onStart }) {
   }
 
   return (
-    <figure ref={frameRef} className="season-video">
+    <figure className="season-video">
       <div className="season-video-frame">
         <video
           ref={videoRef}
@@ -55,10 +43,9 @@ function SeasonVideo({ label, videoKey, previewAt, onStart }) {
           playsInline
           controls={started}
           controlsList="nodownload"
-          preload={nearViewport ? 'metadata' : 'none'}
+          preload="none"
           tabIndex={started ? 0 : -1}
           aria-label={label + ' trailer'}
-          onLoadedMetadata={previewFrame}
           onPlay={handlePlay}
           onError={showError}
         />
@@ -67,21 +54,23 @@ function SeasonVideo({ label, videoKey, previewAt, onStart }) {
           <button
             ref={playRef}
             type="button"
-            className="event-play-button season-video-play"
+            className="season-video-play"
             aria-label={(failed ? 'Retry ' : 'Play ') + label + ' trailer'}
             onClick={play}
           >
-            {failed ? <RotateCw size={20} aria-hidden="true" /> : <Play size={22} fill="currentColor" aria-hidden="true" />}
+            {failed ? <RotateCw size={16} aria-hidden="true" /> : <Play size={16} fill="currentColor" aria-hidden="true" />}
+            {failed ? 'Retry' : 'Play trailer'}
           </button>
         )}
-        {failed && <p className="season-video-error" role="status">The video couldn’t load. Try again.</p>}
       </div>
-      <figcaption className="season-video-label">{label}</figcaption>
+      {failed && <p className="season-video-error" role="status">The video couldn’t load. Try again.</p>}
+      <figcaption className="season-video-label">
+        <strong>{label}</strong>
+        <span>Trailer</span>
+      </figcaption>
     </figure>
   )
 }
-
-const [headingLead, headingAccent] = PREVIOUS_SEASONS.heading.split(/ (?=Previous Seasons$)/)
 
 export function PreviousSeasons() {
   const activeVideo = useRef(null)
@@ -92,27 +81,27 @@ export function PreviousSeasons() {
   }
 
   return (
-    <Section
+    <section
       id="previous-seasons"
-      bg="navy"
-      spacing="none"
-      className="seasons-gallery"
+      className="seasons section on-dark"
       aria-labelledby="previous-seasons-title"
       tabIndex={-1}
     >
-      <div className="seasons-light" aria-hidden="true" />
       <div className="event-wrap">
-        <header className="seasons-heading">
-          <h2 id="previous-seasons-title">{headingLead}{' '}<em>{headingAccent}</em></h2>
+        <header className="seasons-head">
+          <h2 id="previous-seasons-title" className="section-title">{PREVIOUS_SEASONS.heading}</h2>
+          <p className="section-lede">
+            Watch trailers from earlier seasons to see the authors, interviews and event format before you apply.
+          </p>
         </header>
 
-        <div className="seasons-sequence">
+        <div className="seasons-gallery">
           {PREVIOUS_SEASONS.seasons.map((season) => (
             <SeasonVideo key={season.videoKey} {...season} onStart={pauseOtherVideo} />
           ))}
         </div>
+
       </div>
-    </Section>
+    </section>
   )
 }
-

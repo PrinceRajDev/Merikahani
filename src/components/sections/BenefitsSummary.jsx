@@ -1,15 +1,18 @@
 import { useRef, useState } from 'react'
-import { Check, Maximize2, X } from 'lucide-react'
-import { Section } from '@components/layout'
-import { BENEFITS, SEASONS, VIDEOS } from '@constants/assets'
+import { X } from 'lucide-react'
+import { BENEFITS } from '@constants/assets'
 import { SUMMARY } from '@constants/content'
+import { displayCase } from '@utils'
 import { Pricing } from './Pricing'
 import './BenefitsSummary.css'
 
-const [headingLead, headingAccent] = SUMMARY.heading.split(/ (?=YOU GET TODAY$)/)
+// 'BENEFIT #1: Personal Author Interview (Rs.10,000 Value)' → number, name, value
+const lines = SUMMARY.benefitLines.map((line) => {
+  const [, number, name, value] = line.match(/^BENEFIT (#\d+)\s*:\s*(.+?)\s*\((.+)\)$/)
+  return { line, number, name, value }
+})
 
 export function BenefitsSummary() {
-  const posterRef = useRef(null)
   const dialogRef = useRef(null)
   const openerRef = useRef(null)
   const [artwork, setArtwork] = useState(null)
@@ -26,68 +29,36 @@ export function BenefitsSummary() {
   }
 
   return (
-    <Section
-      id="benefits-summary"
-      bg="navy"
-      spacing="none"
-      className="benefits-summary"
-      aria-labelledby="summary-title"
-    >
-      <div className="event-wrap">
-        <div>
-          <header className="summary-opening">
-            <p>{SUMMARY.scrollHook}</p>
-            <h2 id="summary-title">{headingLead}{' '}<em>{headingAccent}</em></h2>
-            <p>{SUMMARY.subheading}</p>
-          </header>
+    <section id="benefits-summary" data-nav="#pricing" className="summary section" aria-labelledby="summary-title">
+      <div className="event-wrap summary-grid">
+        <header className="summary-head">
+          <p className="summary-intro">{SUMMARY.scrollHook}</p>
+          <h2 id="summary-title" className="section-title">{displayCase(SUMMARY.heading)}</h2>
+          <p className="section-lede">{SUMMARY.subheading}</p>
+        </header>
 
-          <div className="summary-spread">
-            <button
-              className="summary-poster"
-              type="button"
-              aria-label="Enlarge the original event poster"
-              onClick={event => openArtwork(posterRef.current.currentSrc, posterRef.current.alt, event.currentTarget)}
-            >
-              <picture>
-                <source media="(max-width: 800px)" srcSet={SEASONS.season10} width="1080" height="1080" />
-                <img
-                  ref={posterRef}
-                  src={VIDEOS.posterMainPromo}
-                  width="1500"
-                  height="1000"
-                  alt="Original Meri Kitab Meri Kahani event poster"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <span className="summary-poster-zoom" aria-hidden="true"><Maximize2 size={16} /></span>
-            </button>
+        <aside className="summary-aside" aria-label="Price and participation">
+          <Pricing onViewOriginalValue={(event) => openArtwork(
+            BENEFITS.momentoPhoto,
+            SUMMARY.totalValueLabel + ' ' + SUMMARY.totalValueCrossed,
+            event.currentTarget,
+          )} />
+        </aside>
 
-            <ul className="summary-benefits-list" role="list">
-              {SUMMARY.benefitLines.map(line => {
-                const split = line.lastIndexOf(' (')
-                const benefit = line.slice(0, split)
-                const value = line.slice(split + 1)
-                return (
-                  <li key={line}>
-                    <Check size={16} aria-hidden="true" />
-                    <span className="summary-benefit-name">{benefit}{' '}</span>
-                    <span className="summary-benefit-value">{value}</span>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        </div>
-
-        <Pricing onViewOriginalValue={event => openArtwork(
-          BENEFITS.momentoPhoto,
-          SUMMARY.totalValueLabel + ' ' + SUMMARY.totalValueCrossed,
-          event.currentTarget,
-        )} />
+        <ul className="summary-list" role="list">
+          {lines.map(({ line, number, name, value }) => (
+            <li key={line}>
+              <span className="summary-name">
+                <span className="summary-number">Benefit {number}</span>
+                {name}
+              </span>
+              <span className="summary-value">{value}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <dialog ref={dialogRef} className="summary-artwork-dialog" aria-label="Original event artwork" onClose={closeArtwork}>
+      <dialog ref={dialogRef} className="summary-artwork-dialog" aria-label="Original value graphic" onClose={closeArtwork}>
         <button
           className="summary-dialog-close"
           type="button"
@@ -98,7 +69,6 @@ export function BenefitsSummary() {
         </button>
         {artwork && <img src={artwork.src} alt={artwork.alt} />}
       </dialog>
-    </Section>
+    </section>
   )
 }
-

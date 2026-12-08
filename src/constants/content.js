@@ -136,7 +136,7 @@ export const PREVIOUS_SEASONS = {
     { label: 'Season 3',  videoKey: 'season3Trailer' },
     { label: 'Season 4',  videoKey: 'season4Trailer' },
     { label: 'Season 5',  videoKey: 'season5Trailer' },
-    { label: 'Season 11', videoKey: 'season11Trailer', previewAt: 7 },
+    { label: 'Season 11', videoKey: 'season11Trailer' },
   ],
 }
 

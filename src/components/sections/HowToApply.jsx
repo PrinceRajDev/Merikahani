@@ -1,55 +1,51 @@
 import { ArrowRight } from 'lucide-react'
-import { Section } from '@components/layout'
-import { LOGOS } from '@constants/assets'
 import { CTAS, HOW_TO_APPLY, META, URGENCY } from '@constants/content'
-import { AuthorInvitation } from './AuthorInvitation'
+import { sentenceCase } from '@utils'
 import { SlotAvailability } from './SlotAvailability'
 import './HowToApply.css'
 
 const [opening, buttonLabel, closing] = HOW_TO_APPLY.steps[0].text.split('"')
 
+const stepHeadings = ['Click the participation button', 'Fill in the application form']
+
 export function HowToApply() {
-
   return (
-    <Section
-      id="how-to-apply"
-      bg="navy"
-      spacing="none"
-      className="author-application"
-      aria-labelledby="author-invitation-title"
-      tabIndex={-1}
-    >
-      <div className="event-wrap">
-        <AuthorInvitation />
+    <section id="how-to-apply" className="apply section" aria-labelledby="apply-title" tabIndex={-1}>
+      <div className="event-wrap apply-grid">
+        <header className="apply-head">
+          <p className="apply-invitation">{HOW_TO_APPLY.eyebrow}</p>
+          <h2 id="apply-title" className="section-title">{HOW_TO_APPLY.heading}</h2>
+          <p className="apply-meta">
+            <span className="apply-season">{META.season.replace(' - ', ' ')}</span>
+            <span><SlotAvailability text={URGENCY.slotsMessage} /></span>
+          </p>
+        </header>
 
-        <div className="author-application-process">
-          <h3>{HOW_TO_APPLY.heading}</h3>
-          <ol className="author-application-steps" role="list">
+        <div className="apply-process">
+          <ol className="apply-steps" role="list">
             {HOW_TO_APPLY.steps.map(({ step, text }, index) => (
               <li key={step}>
-                <span className="author-application-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <p>
-                  <span className="sr-only">{step} </span>
-                  {index === 0 ? <>{opening}<strong>&quot;{buttonLabel}&quot;</strong>{closing}</> : text}
-                </p>
+                <p className="apply-step-number">{step.replace(':', '')}</p>
+                <div className="apply-step-copy">
+                  <h3>{stepHeadings[index] ?? sentenceCase(text)}</h3>
+                  {stepHeadings[index] && (
+                    <p className="apply-step-text">
+                      {index === 0 ? <>{opening}<strong>&ldquo;{buttonLabel}&rdquo;</strong>{closing}</> : text}
+                    </p>
+                  )}
+                </div>
               </li>
             ))}
           </ol>
 
-          <div className="author-application-action">
-            <div className="author-application-note">
-              <img src={LOGOS.mkmkLogo} width="1280" height="519" alt="मेरी किताब मेरी कहानी" loading="lazy" decoding="async" />
-              <p className="current-season">{META.season}</p>
-              <p><SlotAvailability text={URGENCY.slotsMessage} /></p>
-            </div>
+          <div className="apply-action">
             <a className="event-button event-button-primary" href="#registration-form">
               {CTAS.primary}
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   )
 }
-

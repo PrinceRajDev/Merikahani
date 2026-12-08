@@ -1,96 +1,96 @@
-.author-application {
-  --application-rail: rgb(229 190 120 / 34%);
-  padding-block: var(--editorial-space);
-  scroll-margin-block-start: .75rem;
-  background: radial-gradient(ellipse 44rem 23rem at 85% 14%, var(--color-navy-ambient), transparent), var(--color-navy-surface);
+.apply.section {
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
+  background: var(--beige);
 }
 
-.author-application-process {
-  padding-block-start: clamp(1.5rem, 3vw, 2.75rem);
-  border-block-start: 1px solid var(--application-rail);
-}
-
-.author-application-process h3 {
-  color: var(--color-ivory);
-  font-size: clamp(1.875rem, 4vw, 3.75rem);
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  line-height: 1.18;
-}
-
-.author-application-steps {
+.apply-grid {
   display: grid;
-  margin-top: 1rem;
+  align-items: start;
+  gap: 1.5rem;
 }
 
-.author-application-steps li {
+.apply-head {
   display: grid;
-  grid-template-columns: clamp(2.75rem, 6vw, 4.75rem) minmax(0, 1fr);
+  justify-items: start;
+  gap: .625rem;
+}
+
+.apply-invitation {
+  color: var(--burgundy-deep);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.apply-head .section-title {
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+}
+
+.apply-meta {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(.625rem, 2vw, 1.5rem);
-  min-height: 4.5rem;
+  gap: .375rem .875rem;
+  margin-top: .25rem;
+  color: var(--text-2);
+  font-size: .9375rem;
+}
+
+.apply-season {
+  padding-inline-end: .875rem;
+  border-inline-end: 1px solid var(--line-strong);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.apply-steps {
+  border-top: 2px solid var(--burgundy);
+}
+
+.apply-steps li {
+  display: grid;
+  grid-template-columns: minmax(3.25rem, 17%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .75rem;
   padding-block: .875rem;
+  border-bottom: 1px solid var(--line-strong);
 }
 
-.author-application-steps li + li { border-block-start: 1px solid var(--event-hairline); }
-
-.author-application-number {
-  color: var(--color-gold);
-  font: italic 400 clamp(1.875rem, 3.8vw, 3.25rem)/1 var(--font-editorial);
-  font-variant-numeric: lining-nums tabular-nums;
+.apply-step-number {
+  color: var(--burgundy-deep);
+  font-size: .875rem;
+  font-weight: 700;
 }
 
-.author-application-steps p {
-  max-width: 46ch;
-  color: var(--color-slate-light);
-  font-size: clamp(.9375rem, 1.3vw, 1.125rem);
-  line-height: 1.65;
+.apply-step-copy h3 {
+  font-size: clamp(1.0625rem, 2vw, 1.375rem);
+  line-height: 1.3;
 }
 
-.author-application-steps strong { color: var(--color-gold-light); font-weight: 600; }
-
-.author-application-action {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  margin-block-start: clamp(1.25rem, 3.5vw, 3rem);
-  padding: 1rem clamp(.875rem, 2.8vw, 2rem);
-  border-block: 1px solid var(--application-rail);
-  background: linear-gradient(100deg, var(--color-navy-panel), transparent);
+.apply-step-text {
+  max-width: 57ch;
+  margin-top: .25rem;
+  color: var(--text-2);
+  font-size: .9375rem;
+  line-height: 1.5;
 }
 
-.author-application-action .event-button { min-height: 3rem; }
-.author-application-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .25rem .625rem;
+.apply-step-text strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
-.author-application-note img { width: 4.25rem; }
+.apply-action { margin-top: 1.25rem; }
+.apply-action .event-button { width: 100%; box-shadow: none; }
 
-.author-application-note p:not(.current-season) {
-  color: var(--color-slate-light);
-  font-size: .8125rem;
-  white-space: nowrap;
+@media (min-width: 640px) {
+  .apply-action .event-button { width: auto; }
 }
 
-.author-application-note p:last-child {
-  padding-inline-start: .625rem;
-  border-inline-start: 1px solid var(--application-rail);
-  color: var(--color-gold);
-}
-
-@media (min-width: 768px) {
-  .author-application-process {
-    display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    column-gap: var(--editorial-gap);
+@media (min-width: 1024px) {
+  .apply-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
   }
 
-  .author-application-steps { margin-top: 0; }
-  .author-application-steps li:first-child { padding-block-start: 0; }
-  .author-application-action { grid-column: 1 / -1; }
+  .apply-steps li { padding-block: 1rem; }
 }

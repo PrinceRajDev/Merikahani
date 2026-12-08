@@ -1,105 +1,83 @@
-import { useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, Play, RotateCw } from 'lucide-react'
-import { HERO as HERO_CONTENT, META, CTAS, URGENCY } from '@constants/content'
-import { VIDEOS } from '@constants/assets'
-import { SlotAvailability } from './SlotAvailability'
+import { ArrowDown, ArrowRight, Eye, Megaphone, Mic, Play } from 'lucide-react'
+import { CTAS } from '@constants/content'
+import './Hero.css'
 
-const [headlineLead, headlineAccent] = HERO_CONTENT.headline.split(/ (?=Aspiring)/)
+const interviewId = 'sZeAKs51bls'
+const interviewUrl = `https://www.youtube.com/watch?v=${interviewId}`
+const interviewArtwork = `https://i.ytimg.com/vi/${interviewId}/maxresdefault.jpg`
+
+// What every Season 12 participant receives (benefits #2, #1 and #5).
+const proof = [
+  { icon: Eye, title: 'Guaranteed 10K+ views' },
+  { icon: Mic, title: 'One-on-one author interview' },
+  { icon: Megaphone, title: 'Book promotion' },
+]
 
 export function Hero() {
-  const videoRef = useRef(null)
-  const playRef = useRef(null)
-  const [hasPlayed, setHasPlayed] = useState(false)
-  const [mediaError, setMediaError] = useState(false)
-
-  function handlePlay() {
-    if (document.activeElement === playRef.current) videoRef.current.focus()
-    setHasPlayed(true)
-  }
-
-  function playPromo() {
-    const video = videoRef.current
-    if (mediaError) {
-      setMediaError(false)
-      video.load()
-    }
-    video.play().catch((error) => {
-      if (error.name !== 'AbortError') showMediaError()
-    })
-  }
-
-  function showMediaError() {
-    setMediaError(true)
-    setHasPlayed(false)
-  }
-
   return (
-    <section id="hero" className="event-hero" aria-labelledby="event-headline" tabIndex={-1}>
-      <div className="event-hero-light" aria-hidden="true" />
-      <div className="event-wrap event-hero-grid">
-        <div className="event-hero-copy">
-          <p className="event-season current-season">{META.season}</p>
-          <div className="event-hero-identity">
-            <h1 id="event-headline" lang="hi">{META.eventName}</h1>
-            <p className="event-tagline">{META.tagline}</p>
-            <p className="event-subtagline" lang="hi">{META.subTagline}</p>
-          </div>
-          <h2 className="event-headline">
-            <span>{headlineLead}</span>{' '}
-            <em>{headlineAccent}</em>
-          </h2>
-          <p className="event-subheadline">{HERO_CONTENT.subheadline}</p>
-          <p className="event-description">{HERO_CONTENT.description}</p>
-
-          <div className="event-actions">
+    <section id="hero" className="hero" aria-labelledby="hero-title" tabIndex={-1}>
+      <div className="event-wrap hero-grid">
+        <div className="hero-copy">
+          <p className="hero-edition">For published authors <span>Season 12</span></p>
+          <h1 id="hero-title">
+            Your book is published.{' '}
+            <span className="hero-title-turn">Will readers find it?</span>
+          </h1>
+          <p className="hero-lede">
+            Without visibility, interviews or promotion, it can be hard for readers to discover your book.
+          </p>
+          <p className="hero-offer">
+            <strong>Meri Kitab Meri Kahani</strong> helps you share the story behind your book in a one-on-one
+            interview with Shalini Soni.
+          </p>
+          <div className="event-actions hero-actions">
             <a className="event-button event-button-primary" href="#registration-form">
               {CTAS.primary}
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a className="event-secondary" href="#benefits">
-              {HERO_CONTENT.sectionCta}
-              <ArrowDown size={15} aria-hidden="true" />
+            <a className="event-link" href="#about-mkmk">
+              How MKMK helps
+              <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <figure className="event-film">
-          <div className="event-film-frame">
-            <video
-              ref={videoRef}
-              src={VIDEOS.mainPromo}
-              poster={VIDEOS.posterMainPromo}
-              controls={hasPlayed}
-              playsInline
-              preload="none"
-              onPlay={handlePlay}
-              onError={showMediaError}
-              aria-label="Meri Kitab Meri Kahani promotional video"
-              tabIndex={hasPlayed ? 0 : -1}
+        <div className="hero-showcase">
+          <figure className="hero-video">
+            <a
+              className="hero-video-frame"
+              href={interviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch the Season 11 interview with Jaya Ankur Singhania and Shalini Soni on YouTube (opens in a new tab)"
             >
-              Your browser does not support the video tag.
-            </video>
-          </div>
-          <figcaption className="event-film-caption">
-            {!hasPlayed && (
-              <button
-                ref={playRef}
-                type="button"
-                className="event-play-button event-film-play"
-                onClick={playPromo}
-                aria-label={mediaError ? 'Retry promotional video' : 'Play promotional video'}
-              >
-                {mediaError ? <RotateCw size={18} aria-hidden="true" /> : <Play size={18} fill="currentColor" aria-hidden="true" />}
-              </button>
-            )}
-            <span className="event-slots">
-              <span><SlotAvailability text={URGENCY.slotsMessage} /></span>
-            </span>
-          </figcaption>
-          {mediaError && <p className="event-film-error" role="status">The promotional video couldn’t load.</p>}
-        </figure>
+              <img
+                src={interviewArtwork}
+                width="1280"
+                height="720"
+                alt="Nine Flames of Bharat book cover between Shalini Soni and Jaya Ankur Singhania"
+                fetchPriority="high"
+              />
+              <span className="hero-video-play" aria-hidden="true">
+                <Play size={16} fill="currentColor" /> Watch interview
+              </span>
+            </a>
+            <figcaption className="hero-video-caption">
+              <cite className="hero-video-title">Nine Flames of Bharat</cite>
+              <span className="hero-video-meta">Jaya Ankur Singhania with Shalini Soni · Season 11</span>
+            </figcaption>
+          </figure>
+
+          <ul className="hero-proof" role="list" aria-label="Included in Season 12">
+            {proof.map(({ icon: Icon, title }) => (
+              <li key={title}>
+                <Icon size={18} aria-hidden="true" />
+                <span>{title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
 }
-

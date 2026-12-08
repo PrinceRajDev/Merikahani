@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
-import { useInView } from 'framer-motion'
 import { ArrowRight, Maximize2, X } from 'lucide-react'
-import { Section } from '@components/layout'
-import { BENEFITS as IMAGES, HOST, LOGOS, SEASONS } from '@constants/assets'
+import { BENEFITS as IMAGES, HOST, SEASONS } from '@constants/assets'
 import { BENEFITS, HERO, META, URGENCY } from '@constants/content'
+import { displayCase, sentenceCase } from '@utils'
 import { SlotAvailability } from './SlotAvailability'
 import './Benefits.css'
+
+const benefit = Object.fromEntries(BENEFITS.map((item) => [item.id, item]))
 
 const artwork = {
   'benefit-1': [
@@ -21,11 +22,6 @@ const artwork = {
     { src: IMAGES.interviewCollage2, width: 1080, height: 1212, alt: 'More Meri Kitab Meri Kahani social promotion posters' },
     { src: IMAGES.interviewCollage3, width: 1080, height: 1212, alt: 'Additional book and author promotion posters' },
   ],
-  'benefit-4': [
-    { src: SEASONS.recentPromo1, width: 500, height: 500, alt: 'Shalini Soni receiving a plaque on stage' },
-    { src: SEASONS.recentPromo2, width: 500, height: 500, alt: 'Shalini Soni with a trophy and an award plaque' },
-    { src: SEASONS.recentPromo3, width: 500, height: 500, alt: 'Shalini Soni receiving a framed award at a ceremony' },
-  ],
   'benefit-5': [
     { src: IMAGES.bookPromotion, width: 1920, height: 2743, alt: 'Shalini Soni presenting three books' },
   ],
@@ -37,14 +33,6 @@ const artwork = {
   ],
 }
 
-const layouts = [
-  { className: 'benefit-feature', benefits: BENEFITS.slice(0, 1) },
-  { className: 'benefit-pair benefit-reach', benefits: BENEFITS.slice(1, 3) },
-  { className: 'benefit-feature benefit-host', benefits: BENEFITS.slice(3, 4) },
-  { className: 'benefit-book', benefits: BENEFITS.slice(4, 5) },
-  { className: 'benefit-pair benefit-keepsakes', benefits: BENEFITS.slice(5) },
-]
-
 const quickLinkLabels = {
   'benefit-1': 'Author interview',
   'benefit-2': '10K+ views',
@@ -55,69 +43,54 @@ const quickLinkLabels = {
   'benefit-7': 'Memento',
 }
 
-function Benefit({ benefit, onEnlarge }) {
-  const { id, title, label, description, value, hostedBy } = benefit
-  const images = artwork[id]
-  const headingId = id + '-title'
-  const views = id === 'benefit-2' ? title.split('10K+') : null
-  const mediaRef = useRef(null)
-  const nearViewport = useInView(mediaRef, { once: true, margin: '160px' })
+/** Original value strings, shown without their surrounding brackets. */
+const valueText = (value) => value?.replace(/^\(|\)$/g, '')
 
+function BenefitCopy({ item }) {
+  const { id, title, label, description, value } = item
   return (
-    <article
-      id={id}
-      tabIndex={-1}
-      className="benefit-entry"
-      data-benefit={id}
-      aria-labelledby={headingId}
-    >
-      <div className="benefit-copy">
-        <p className="benefit-label">{label}</p>
-        <h3 id={headingId}>
-          {views ? <>{views[0]}<span className="benefit-views-figure">10K+</span>{views[1]}</> : title}
-        </h3>
-        <p className="benefit-description">{description}</p>
-        {value && <p className="benefit-value">{value}</p>}
-        {hostedBy && <p className="benefit-value benefit-credit">HOSTED BY <strong>{hostedBy}</strong></p>}
-      </div>
-      {images && (
-        <div
-          ref={mediaRef}
-          className="benefit-media"
-          data-multiple={images.length > 1}
-        >
-          {images.map((image) => (
-            <button
-              type="button"
-              className="benefit-image-frame"
-              key={image.src}
-              aria-label={'Enlarge image: ' + image.alt}
-              onClick={(event) => onEnlarge(image, event.currentTarget)}
-            >
-              <img
-                {...image}
-                src={nearViewport ? image.src : undefined}
-                style={{ aspectRatio: image.width + ' / ' + image.height }}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="benefit-enlarge-icon" aria-hidden="true"><Maximize2 size={14} /></span>
-            </button>
-          ))}
-        </div>
-      )}
-      {id === 'benefit-4' && <p className="benefit-mobile-season">{META.hostMobileSeason}</p>}
-    </article>
+    <div className="benefit-copy">
+      <p className="benefit-label">{label}</p>
+      <h3 id={id + '-title'}>{displayCase(title)}</h3>
+      <p className="benefit-description">{description}</p>
+      {value && <p className="benefit-value">{valueText(value)}</p>}
+    </div>
   )
 }
 
-function UrgencyStrip() {
+function BenefitMedia({ id, onEnlarge, className = '' }) {
+  const images = artwork[id]
+
   return (
-    <div className="benefit-urgency">
-      <img src={LOGOS.mkmkLogo} width="1280" height="519" alt="मेरी किताब मेरी कहानी" loading="lazy" decoding="async" />
-      <p className="current-season">{META.season}</p>
-      <p className="benefit-urgency-slots"><SlotAvailability text={URGENCY.slotsMessage} /></p>
+    <div className={'benefit-media ' + className}>
+      {images.map((image) => (
+        <button
+          type="button"
+          className="benefit-image"
+          key={image.src}
+          aria-label={'Enlarge image: ' + image.alt}
+          onClick={(event) => onEnlarge(image, event.currentTarget)}
+        >
+          <img
+            {...image}
+            style={{ aspectRatio: image.width + ' / ' + image.height }}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="benefit-enlarge-icon" aria-hidden="true"><Maximize2 size={14} /></span>
+        </button>
+      ))}
     </div>
+  )
+}
+
+function Benefit({ id, className, onEnlarge, mediaClassName, children }) {
+  return (
+    <article id={id} tabIndex={-1} className={'benefit ' + className} aria-labelledby={id + '-title'}>
+      <BenefitCopy item={benefit[id]} />
+      {artwork[id] && <BenefitMedia id={id} onEnlarge={onEnlarge} className={mediaClassName} />}
+      {children}
+    </article>
   )
 }
 
@@ -137,39 +110,66 @@ export function Benefits() {
     openerRef.current?.focus()
   }
 
+  const host = benefit['benefit-4']
+
   return (
-    <Section id="benefits" bg="navy" spacing="none" className="event-benefits" aria-labelledby="benefits-title" tabIndex={-1}>
+    <section id="benefits" className="benefits section" aria-labelledby="benefits-title" tabIndex={-1}>
       <div className="event-wrap">
-        <header className="benefit-header">
-          <h2 id="benefits-title">{HERO.sectionCta}</h2>
+        <header className="benefits-head">
+          <div>
+            <p className="eyebrow">Seven participation benefits</p>
+            <h2 id="benefits-title" className="section-title">{HERO.sectionCta}</h2>
+          </div>
+          <nav className="benefit-quick-links" aria-label="Jump to a participation benefit">
+            <ul>
+              {BENEFITS.map(({ id }, index) => (
+                <li key={id}>
+                  <a href={`#${id}`}>
+                    <span aria-hidden="true">{index + 1}</span>
+                    {quickLinkLabels[id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </header>
 
-        <nav className="benefit-quick-links" aria-label="Jump to a participation benefit">
-          <ul>
-            {BENEFITS.map(({ id }, index) => (
-              <li key={id}>
-                <a href={`#${id}`}>
-                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  {quickLinkLabels[id]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* 1 — The interview */}
+        <div className="benefit-group">
+          <Benefit id="benefit-1" className="benefit-lead" mediaClassName="benefit-mosaic" onEnlarge={enlargeImage} />
+        </div>
 
-        {layouts.map(({ className, benefits }) => (
-          <div className={'benefit-row ' + className} key={benefits[0].id}>
-            {benefits.map((benefit) => (
-              <Benefit key={benefit.id} benefit={benefit} onEnlarge={enlargeImage} />
-            ))}
-            {benefits[0].id === 'benefit-1' && <UrgencyStrip />}
+        <div className="benefit-group">
+          <p className="benefit-group-label">Reach &amp; promotion</p>
+          <div className="benefit-reach">
+            <Benefit id="benefit-2" className="benefit-views" mediaClassName="benefit-views-media" onEnlarge={enlargeImage} />
+            <Benefit id="benefit-3" className="benefit-social" mediaClassName="benefit-posters" onEnlarge={enlargeImage} />
           </div>
-        ))}
+        </div>
+
+        <div className="benefit-group benefit-pair">
+          <article id="benefit-4" tabIndex={-1} className="benefit benefit-host" aria-labelledby="benefit-4-title">
+            <p className="benefit-label">{host.label}</p>
+            <h3 id="benefit-4-title">{sentenceCase(host.title)}</h3>
+            <p className="benefit-description">{host.description}</p>
+            <p className="benefit-host-credit">Hosted by <strong>{host.hostedBy}</strong></p>
+            <a className="event-link" href="#about-host">About the host<ArrowRight size={15} aria-hidden="true" /></a>
+          </article>
+          <Benefit id="benefit-5" className="benefit-book" mediaClassName="benefit-book-media" onEnlarge={enlargeImage} />
+        </div>
+
+        <div className="benefit-group">
+          <p className="benefit-group-label">Keepsakes</p>
+          <div className="benefit-pair benefit-keepsakes">
+            <Benefit id="benefit-6" className="benefit-keepsake" mediaClassName="benefit-certificate-media" onEnlarge={enlargeImage} />
+            <Benefit id="benefit-7" className="benefit-keepsake" mediaClassName="benefit-memento-media" onEnlarge={enlargeImage} />
+          </div>
+        </div>
 
         <div className="benefit-booking">
-          <div className="benefit-booking-copy">
-            <p className="benefit-booking-headline"><SlotAvailability text={URGENCY.midPageCta1} /></p>
-            <UrgencyStrip />
+          <div>
+            <p className="benefit-booking-season">{META.season.replace(' - ', ' ')}</p>
+            <p className="benefit-booking-headline"><SlotAvailability text={sentenceCase(URGENCY.midPageCta1)} /></p>
           </div>
           <a className="event-button event-button-primary" href="#registration-form">
             {URGENCY.midPageCta2}
@@ -177,6 +177,7 @@ export function Benefits() {
           </a>
         </div>
       </div>
+
       <dialog ref={dialogRef} className="benefit-image-dialog" aria-label="Enlarged benefit image" onClose={restoreImageFocus}>
         <button
           type="button"
@@ -188,7 +189,6 @@ export function Benefits() {
         </button>
         {activeImage && <img {...activeImage} />}
       </dialog>
-    </Section>
+    </section>
   )
 }
-

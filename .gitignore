@@ -34,3 +34,6 @@ pnpm-debug.log*
 # Misc
 *.local
 Thumbs.db
+
+# Local snapshots made before large edits
+.local-backup/

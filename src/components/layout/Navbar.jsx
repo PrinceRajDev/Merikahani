@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { LOGOS } from '@constants/assets'
-import { CTAS, SUMMARY } from '@constants/content'
+import { CTAS } from '@constants/content'
+import { PRICE_DISPLAY } from '@constants/display'
 
 const links = [
-  { label: 'Home', href: '#hero' },
+  { label: 'Why MKMK', href: '#about-mkmk' },
+  { label: 'Seasons', href: '#previous-seasons' },
+  { label: 'Host', href: '#about-host' },
   { label: 'Benefits', href: '#benefits' },
-  { label: 'About the Host', href: '#about-host' },
   { label: 'How to Apply', href: '#how-to-apply' },
-  { label: 'Previous Seasons', href: '#previous-seasons' },
   { label: 'Pricing', href: '#pricing' },
 ]
-
-const registrationPrice = SUMMARY.price.split(' +GST')[0]
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -45,7 +44,8 @@ export function Navbar() {
           : activationLine
         return top <= line
       })
-      setActiveSection(active ? '#' + active.id : '#hero')
+      // Sections can point their nav state at a parent chapter (data-nav).
+      setActiveSection(active ? active.dataset.nav ?? '#' + active.id : '#hero')
     }
 
     function scheduleNavigation() {
@@ -63,7 +63,7 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1024px)')
+    const desktop = window.matchMedia('(min-width: 1180px)')
     const closeOnDesktop = (event) => {
       if (event.matches) setMenuOpen(false)
     }
@@ -93,7 +93,7 @@ export function Navbar() {
     >
       <div className="event-wrap event-header-inner">
         <a className="event-brand" href="#hero" onClick={closeMenu}>
-          <img src={LOGOS.mkmkLogo} width="1280" height="519" alt="मेरी किताब मेरी कहानी" />
+          <img src={LOGOS.mkmkLogo} width="1280" height="519" alt="मेरी किताब मेरी कहानी — home" />
         </a>
 
         <button
@@ -119,16 +119,16 @@ export function Navbar() {
             ))}
           </ul>
 
-          <a className="event-button event-button-outline" href="#registration-form" aria-current={activeSection === '#registration-form' ? 'location' : undefined} onClick={closeMenu}>
+          <a className="event-button event-button-primary event-button-compact" href="#registration-form" aria-current={activeSection === '#registration-form' ? 'location' : undefined} onClick={closeMenu}>
             {CTAS.primary}
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </a>
         </nav>
       </div>
     </header>
     {showMobileRegistration && !menuOpen && (
       <div className="event-registration-rail">
-        <strong>{registrationPrice}</strong>
+        <strong>{PRICE_DISPLAY.short}</strong>
         <a className="event-button event-button-primary" href="#registration-form">
           {CTAS.primary}
           <ArrowRight size={14} aria-hidden="true" />
