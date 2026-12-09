@@ -24,11 +24,10 @@ export function Hero() {
             <span className="hero-title-turn">Will readers find it?</span>
           </h1>
           <p className="hero-lede">
-            Without visibility, interviews or promotion, it can be hard for readers to discover your book.
+            With few interviews and little promotion, your book can be hard to discover.
           </p>
           <p className="hero-offer">
-            <strong>Meri Kitab Meri Kahani</strong> helps you share the story behind your book in a one-on-one
-            interview with Shalini Soni.
+            At <strong>Meri Kitab Meri Kahani</strong>, talk about your book one-on-one with Shalini Soni.
           </p>
           <div className="event-actions hero-actions">
             <a className="event-button event-button-primary" href="#registration-form">

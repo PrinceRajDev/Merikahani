@@ -14,14 +14,6 @@
   text-wrap: balance;
 }
 
-.problems-lede {
-  max-width: 34ch;
-  margin-top: .75rem;
-  color: var(--text-2);
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-  line-height: 1.55;
-}
-
 .problems-list {
   border-top: 1px solid var(--line-strong);
 }

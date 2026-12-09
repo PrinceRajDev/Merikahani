@@ -4,15 +4,15 @@ import './Problems.css'
 const problems = [
   {
     title: 'Visibility',
-    text: 'Your book can be available online and still go unnoticed by readers looking for their next read.',
+    text: 'Readers may never come across your book online.',
   },
   {
     title: 'Interview opportunities',
-    text: 'A book listing leaves little room to talk about what inspired you or how the story came together.',
+    text: 'A book listing leaves little room to talk about why you wrote it.',
   },
   {
     title: 'Book promotion',
-    text: 'It is easier to share your book with people you already know than to reach new readers beyond that circle.',
+    text: 'Word of mouth can only take you so far beyond friends and family.',
   },
 ]
 
@@ -22,7 +22,6 @@ export function Problems() {
       <div className="event-wrap problems-grid">
         <header className="problems-head">
           <h2 id="problems-title" className="section-title">The work after publishing</h2>
-          <p className="problems-lede">A listing gives people somewhere to buy your book. They still need a way to hear about it.</p>
         </header>
 
         <div className="problems-detail">

@@ -9,29 +9,25 @@ const views = BENEFITS.find(({ id }) => id === 'benefit-2')
 const changes = [
   {
     problem: 'No visibility',
-    answer: '10K+ views and social media exposure',
-    detail: 'Guaranteed 10K+ views on your content, and your participation highlighted across our social media platforms.',
+    answer: 'Guaranteed 10K+ views',
     href: '#benefit-2',
     linkText: 'View the 10K+ views benefit',
   },
   {
     problem: 'No interviews',
-    answer: 'A personal one-on-one author interview',
-    detail: 'Share your story and insights with our audience, in an interview conducted by award-winning host Ms. Shalini Soni.',
+    answer: 'One-on-one interview with Shalini Soni',
     href: '#benefit-1',
     linkText: 'Explore the author interview',
   },
   {
     problem: 'No promotion',
-    answer: 'Promotion of your book and its Amazon link',
-    detail: 'Direct promotion of your book’s Amazon link to a targeted audience during the event.',
+    answer: 'Your Amazon book link shared during the event',
     href: '#benefit-5',
     linkText: 'Explore book promotion',
   },
   {
     problem: 'Limited reach',
-    answer: 'A chance to connect with a wider audience',
-    detail: 'Your participation is highlighted across our social media platforms, increasing your reach and visibility.',
+    answer: 'A feature on MKMK’s social media',
     href: '#benefit-3',
     linkText: 'Explore social media promotion',
   },
@@ -45,12 +41,11 @@ export function Transformation() {
 
         <div className="change-grid">
           <ol className="change-list" role="list">
-            {changes.map(({ problem, answer, detail, href, linkText }) => (
+            {changes.map(({ problem, answer, href, linkText }) => (
               <li key={href}>
                 <p className="change-problem"><span className="sr-only">Problem: </span>{problem}</p>
                 <div className="change-answer">
                   <h3><span className="sr-only">With MKMK: </span>{answer}</h3>
-                  <p>{detail}</p>
                   <a href={href} className="change-more">{linkText}<ArrowRight size={15} aria-hidden="true" /></a>
                 </div>
               </li>
