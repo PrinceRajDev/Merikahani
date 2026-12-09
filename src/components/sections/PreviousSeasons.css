@@ -50,7 +50,7 @@
   font-weight: 700;
 }
 
-.season-video-play:hover { background: var(--burgundy-deep); }
+.season-video-play:hover { color: var(--text); background: var(--brand-yellow); }
 
 .season-video-error {
   margin-top: .5rem;

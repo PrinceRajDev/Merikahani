@@ -18,7 +18,7 @@
 }
 
 .summary-intro {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .875rem;
   font-weight: 700;
 }
@@ -50,7 +50,7 @@
 .summary-number {
   display: block;
   margin-bottom: .125rem;
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .8125rem;
   font-weight: 600;
 }
@@ -70,7 +70,7 @@
   display: grid;
   justify-items: start;
   padding: clamp(1.25rem, 3vw, 2.25rem);
-  border-top: 3px solid var(--burgundy);
+  border-top: 3px solid var(--brand-yellow);
   background: var(--charcoal);
   scroll-margin-top: .75rem;
 }

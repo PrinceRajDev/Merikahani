@@ -14,7 +14,7 @@
 
 .host-role {
   margin-bottom: .5rem;
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .9375rem;
   font-weight: 700;
 }
@@ -74,14 +74,14 @@
 }
 
 .host-proof-label {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .875rem;
   font-weight: 700;
 }
 
 .host-proof-title { margin-top: .125rem; font-weight: 650; }
 .host-proof-title cite { font-family: var(--font-serif); font-style: italic; font-weight: 500; }
-.host-proof svg { flex: none; color: var(--burgundy); }
+.host-proof svg { flex: none; color: var(--gold-ink); }
 
 .host-proof:hover .host-proof-title {
   text-decoration: underline;

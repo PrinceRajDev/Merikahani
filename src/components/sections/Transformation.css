@@ -23,7 +23,7 @@
 }
 
 .change-problem {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .875rem;
   font-weight: 700;
   line-height: 1.5;
@@ -48,7 +48,7 @@
   align-items: center;
   gap: .375rem;
   margin-top: .125rem;
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .875rem;
   font-weight: 700;
   text-decoration: underline;

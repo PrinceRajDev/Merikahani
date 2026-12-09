@@ -78,21 +78,21 @@
   grid-area: form;
   min-width: 0;
   padding: clamp(1rem, 3.5vw, 2.5rem);
-  border-top: 3px solid var(--burgundy);
+  border-top: 3px solid var(--brand-yellow);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   color: var(--text);
   background: var(--ivory);
 }
 
-.register-card :focus-visible { outline-color: var(--burgundy); }
+.register-card :focus-visible { outline-color: var(--gold-ink); }
 .register-card-title { font-size: clamp(1.375rem, 2.4vw, 1.75rem); }
 .register-card-note { margin-top: .125rem; color: var(--text-2); font-size: .875rem; }
 
 .registration-status {
   margin-top: .75rem;
   padding: .5rem 0 .5rem .75rem;
-  border-inline-start: 2px solid var(--burgundy);
-  color: var(--burgundy-deep);
+  border-inline-start: 2px solid var(--gold-ink);
+  color: var(--gold-ink-deep);
   font-size: .875rem;
   line-height: 1.45;
 }
@@ -119,14 +119,14 @@
 
 .registration-field input:focus,
 .registration-country select:focus {
-  border-color: var(--burgundy);
-  outline: 2px solid var(--burgundy);
+  border-color: var(--gold-ink);
+  outline: 2px solid var(--gold-ink);
   outline-offset: 1px;
 }
 
 .registration-field input[aria-invalid="true"] {
-  border-color: var(--burgundy);
-  background: var(--burgundy-tint);
+  border-color: var(--gold-ink);
+  background: var(--gold-tint);
 }
 
 .registration-phone {
@@ -140,7 +140,7 @@
 .registration-country svg { position: absolute; inset: 0 .5rem 0 auto; margin-block: auto; pointer-events: none; color: var(--text-2); }
 
 .registration-error {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .8125rem;
   font-weight: 700;
   line-height: 1.4;

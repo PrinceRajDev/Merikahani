@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────────
    GLOBAL STYLES — Meri Kitab Meri Kahani · Season 12 landing page
-   Burgundy, ivory and charcoal. Manrope carries headings and text,
+   Yellow, ivory and charcoal. Manrope carries headings and text,
    Newsreader is used sparingly for literary emphasis, Noto Serif
    Devanagari carries the Hindi.
    ───────────────────────────────────────────────────────────────────────── */
@@ -10,10 +10,11 @@
 @tailwind utilities;
 
 :root {
-  --burgundy:       #A51135;
-  --burgundy-deep:  #75152B;
-  --burgundy-dark:  #5E1022;
-  --burgundy-tint:  #F7E8EB;
+  --brand-yellow:   #FFC113;
+  --brand-yellow-hover: #E5A900;
+  --gold-ink:       #785500;
+  --gold-ink-deep:  #624500;
+  --gold-tint:  #FFF1BC;
   --ivory:          #FAF8F3;
   --beige:          #EFE7DB;
   --white:          #FFFFFF;
@@ -26,12 +27,12 @@
   --line:           #E4DACC;
   --line-strong:    #CDBFAD;
 
-  /* On dark (charcoal / burgundy) surfaces */
+  /* On dark surfaces */
   --on-dark:        #FFFFFF;
   --on-dark-2:      #E9DFDA;
   --on-dark-3:      #C4B8B1;
   --line-dark:      rgb(255 255 255 / 16%);
-  --accent-on-dark: #FFC9D3;
+  --accent-on-dark: var(--brand-yellow);
 
   --font-sans:  Manrope, "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-serif: Newsreader, Georgia, "Times New Roman", serif;
@@ -86,10 +87,10 @@
   img, video { display: block; max-width: 100%; height: auto; }
   button { font: inherit; color: inherit; cursor: pointer; }
 
-  ::selection { background: var(--burgundy); color: #fff; }
+  ::selection { background: var(--brand-yellow); color: var(--text); }
 
   :focus-visible {
-    outline: 3px solid var(--burgundy);
+    outline: 3px solid var(--gold-ink);
     outline-offset: 3px;
     border-radius: 3px;
   }
@@ -113,7 +114,7 @@
   display: inline-flex;
   align-items: center;
   gap: .625rem;
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font: 800 .75rem/1.4 var(--font-sans);
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -149,8 +150,8 @@
   inset: .75rem auto auto 1rem;
   padding: .625rem .875rem;
   border-radius: var(--radius-sm);
-  color: #fff;
-  background: var(--burgundy);
+  color: var(--text);
+  background: var(--brand-yellow);
   transform: translateY(-200%);
 }
 .event-skip-link:focus { transform: none; }
@@ -230,14 +231,14 @@
 .event-button:hover svg { transform: translateX(3px); }
 
 .event-button-primary {
-  color: #fff;
-  background: var(--burgundy);
-  box-shadow: 0 12px 26px -14px rgb(165 17 53 / 80%);
+  color: var(--text);
+  background: var(--brand-yellow);
+  box-shadow: 0 12px 26px -14px rgb(120 85 0 / 45%);
 }
-.event-button-primary:hover { background: var(--burgundy-deep); }
+.event-button-primary:hover { background: var(--brand-yellow-hover); }
 
-.event-button-light { color: var(--burgundy-deep); background: #fff; }
-.event-button-light:hover { color: #fff; background: var(--burgundy); }
+.event-button-light { color: var(--gold-ink-deep); background: #fff; }
+.event-button-light:hover { color: var(--text); background: var(--brand-yellow); }
 
 .event-button-compact { min-height: 2.5rem; padding: .5rem 1rem; font-size: .75rem; box-shadow: none; }
 
@@ -255,7 +256,7 @@
   text-underline-offset: .35em;
   transition: text-decoration-color var(--fast), color var(--fast);
 }
-.event-link:hover { color: var(--burgundy); text-decoration-color: currentColor; }
+.event-link:hover { color: var(--gold-ink); text-decoration-color: currentColor; }
 .on-dark .event-link { color: var(--on-dark); text-decoration-color: var(--line-dark); }
 .on-dark .event-link:hover { color: var(--on-dark); text-decoration-color: var(--accent-on-dark); }
 
@@ -266,13 +267,13 @@
   width: fit-content;
   padding: .25rem .625rem;
   border-radius: 999px;
-  color: var(--burgundy);
-  background: var(--burgundy-tint);
+  color: var(--gold-ink);
+  background: var(--gold-tint);
   font: 800 .75rem/1.4 var(--font-sans);
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-.on-dark .season-tag { color: #fff; background: rgb(255 255 255 / 14%); }
+.on-dark .season-tag { color: var(--accent-on-dark); background: rgb(255 255 255 / 14%); }
 
 .archive-tag {
   display: inline-flex;
@@ -285,7 +286,7 @@
 }
 .on-dark .archive-tag { color: var(--on-dark-3); }
 
-.event-slots-count { color: var(--burgundy); font-weight: 800; }
+.event-slots-count { color: var(--gold-ink); font-weight: 800; }
 .on-dark .event-slots-count { color: var(--accent-on-dark); }
 
 .event-play-button {
@@ -296,15 +297,15 @@
   width: 4rem;
   aspect-ratio: 1;
   place-items: center;
-  color: #fff;
-  background: var(--burgundy);
+  color: var(--text);
+  background: var(--brand-yellow);
   border: 0;
   border-radius: 50%;
   box-shadow: 0 0 0 8px rgb(255 255 255 / 24%), 0 10px 28px rgb(0 0 0 / 35%);
   transition: background var(--fast), transform var(--fast) var(--ease);
 }
 .event-play-button svg[fill="currentColor"] { transform: translateX(2px); }
-.event-play-button:is(:hover, :focus-visible) { background: var(--burgundy-deep); transform: scale(1.06); }
+.event-play-button:is(:hover, :focus-visible) { background: var(--brand-yellow-hover); transform: scale(1.06); }
 .event-play-button:focus-visible { outline-color: #fff; }
 
 /* Enlarge-image dialogs share one treatment */

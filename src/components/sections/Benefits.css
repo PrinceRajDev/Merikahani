@@ -25,13 +25,13 @@
 }
 
 .benefit-quick-links a:hover {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
 .benefit-quick-links a span {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -58,14 +58,14 @@
 }
 
 .benefit:focus-visible {
-  outline: 3px solid var(--burgundy);
+  outline: 3px solid var(--gold-ink);
   outline-offset: 4px;
 }
 
 .benefit-copy { display: grid; align-content: start; gap: .375rem; }
 
 .benefit-label {
-  color: var(--burgundy);
+  color: var(--gold-ink);
   font-size: .8125rem;
   font-weight: 700;
 }
@@ -86,7 +86,7 @@
 
 .benefit-value {
   margin-top: .25rem;
-  color: var(--burgundy-deep);
+  color: var(--gold-ink-deep);
   font-size: .875rem;
   font-weight: 700;
 }
@@ -145,7 +145,7 @@
 
 .benefit-social .benefit-copy {
   padding-inline-start: .875rem;
-  border-inline-start: 2px solid var(--burgundy);
+  border-inline-start: 2px solid var(--gold-ink);
 }
 
 .benefit-posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -169,13 +169,13 @@
   margin-top: clamp(2rem, 4vw, 3rem);
   padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 4vw, 2.5rem);
   border-block: 1px solid var(--line-strong);
-  border-inline-start: 3px solid var(--burgundy);
-  background: var(--burgundy-tint);
+  border-inline-start: 3px solid var(--gold-ink);
+  background: var(--gold-tint);
 }
 
 .benefit-booking > div { display: grid; gap: .375rem; }
 .benefit-booking-season {
-  color: var(--burgundy-deep);
+  color: var(--gold-ink-deep);
   font-size: .875rem;
   font-weight: 700;
 }
@@ -184,7 +184,7 @@
   font: 500 clamp(1.625rem, 3vw, 2.375rem)/1.17 var(--font-serif);
   text-wrap: pretty;
 }
-.benefit-booking .event-slots-count { color: var(--burgundy); white-space: nowrap; }
+.benefit-booking .event-slots-count { color: var(--gold-ink); white-space: nowrap; }
 .benefit-booking .event-button { box-shadow: none; }
 
 @media (min-width: 720px) {

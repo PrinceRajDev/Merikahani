@@ -16,7 +16,7 @@
 }
 
 .apply-invitation {
-  color: var(--burgundy-deep);
+  color: var(--gold-ink-deep);
   font-size: .875rem;
   font-weight: 700;
 }
@@ -43,7 +43,7 @@
 }
 
 .apply-steps {
-  border-top: 2px solid var(--burgundy);
+  border-top: 2px solid var(--gold-ink);
 }
 
 .apply-steps li {
@@ -56,7 +56,7 @@
 }
 
 .apply-step-number {
-  color: var(--burgundy-deep);
+  color: var(--gold-ink-deep);
   font-size: .875rem;
   font-weight: 700;
 }
